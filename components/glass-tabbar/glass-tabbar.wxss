@@ -60,11 +60,16 @@
   border-radius: 999px;
   font-size: 12px;
   color: var(--muted, #7d88a6);
-  transition: color .4s cubic-bezier(.18, 1.22, .34, 1);
+  transition:
+    color .4s cubic-bezier(.18, 1.22, .34, 1),
+    background-color .4s cubic-bezier(.18, 1.22, .34, 1),
+    border-color .4s cubic-bezier(.18, 1.22, .34, 1),
+    box-shadow .4s cubic-bezier(.18, 1.22, .34, 1);
 }
-.lg-tabbar-item.is-active { color: var(--accent-vivid, #4f5ee9); font-weight: 700; }
-/* 选中兜底：仅当指示块尚未就绪（JS 未跑）时，由子项自己提供背景与边框 */
-.lg-tabbar:not(.is-ready) .lg-tabbar-item.is-active {
+/* 选中态直接落在子项上：白底 + 边框 + 内高光 + 外描边 */
+.lg-tabbar-item.is-active {
+  color: var(--accent-vivid, #4f5ee9);
+  font-weight: 700;
   background: #fff;
   border-color: rgba(255, 255, 255, .95);
   box-shadow:

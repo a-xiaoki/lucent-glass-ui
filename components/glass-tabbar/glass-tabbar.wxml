@@ -1,4 +1,4 @@
-<view class="lg-tabbar {{glass ? 'is-glass' : ''}} {{sq > 0 ? 'is-ready' : ''}} {{customClass}}">
+<view class="lg-tabbar {{glass ? 'is-glass' : ''}} {{customClass}}">
   <view class="lg-thumb" style="width: calc((100% - 12px) / {{items.length || 1}}); transform: translateX({{thumbPct}})">
     <view class="lg-thumb__i lgsq-{{sq}}"></view>
   </view>
