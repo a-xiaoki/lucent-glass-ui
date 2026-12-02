@@ -18,7 +18,7 @@
   position: fixed;
   z-index: 901;
   top: 64px;
-  bottom: calc(78px + env(safe-area-inset-bottom) + 16rpx);
+  bottom: calc(78px + env(safe-area-inset-bottom));
   width: min(318px, calc(100% - 44px));
   display: flex;
   flex-direction: column;
