@@ -1978,8 +1978,8 @@ page {
 
   .art-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .art-card { position: relative; appearance: none; aspect-ratio: 1 / 1.08; border-radius: 19px; overflow: hidden; border: 1px solid rgba(255,255,255,.8); cursor: pointer; text-align: left; box-shadow: 0 8px 20px rgba(46,61,114,.07); }
-  .art-card.dawn { background: radial-gradient(circle at 26% 18%, #ffd4c2, transparent 52%), radial-gradient(circle at 78% 72%, #8a86ff, transparent 60%), #e7eaff; }
-  .art-card.tide { background: radial-gradient(circle at 22% 18%, #c8fff3, transparent 52%), radial-gradient(circle at 76% 76%, #4887ff, transparent 60%), #d9eaff; }
+  .art-card.dawn, .art-preview-stage.dawn { background: radial-gradient(circle at 26% 18%, #ffd4c2, transparent 52%), radial-gradient(circle at 78% 72%, #8a86ff, transparent 60%), #e7eaff; }
+  .art-card.tide, .art-preview-stage.tide { background: radial-gradient(circle at 22% 18%, #c8fff3, transparent 52%), radial-gradient(circle at 76% 76%, #4887ff, transparent 60%), #d9eaff; }
   .art-badge { position: absolute; left: 8px; top: 8px; padding: 3px 6px; border-radius: 99px; background: rgba(255,255,255,.36); border: 1px solid rgba(255,255,255,.56); font-size: 6.5px; letter-spacing: .1em; color: rgba(39,53,91,.50); backdrop-filter: blur(8px); }
   .art-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 9px 8px; background: linear-gradient(to top, rgba(20,29,54,.44), transparent); color: rgba(255,255,255,.86); font-size: 8.5px; letter-spacing: .02em; }
 
@@ -2528,4 +2528,59 @@ button::after { border: 0; }
 }
 .screen.theme-dark {
   filter: invert(.92) hue-rotate(180deg);
+}
+
+/* ===== 素材预览浮层（上传缩略图 / 图片卡片） ===== */
+.art-preview {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px;
+  background: rgba(12, 18, 36, .42);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .26s ease;
+}
+.art-preview.is-on { opacity: 1; pointer-events: auto; }
+.art-preview-stage {
+  width: 100%;
+  max-width: 320px;
+  height: 320px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow: 0 30px 60px rgba(10, 16, 36, .28);
+  transform: scale(.94);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.art-preview.is-on .art-preview-stage { transform: scale(1); }
+.art-preview-bar { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.art-preview-bar .t-b { font-size: 15px; color: #fff; }
+.art-preview-bar .t-small { font-size: 11px; color: rgba(255, 255, 255, .72); }
+
+/* ===== 设置 · 外观开关实际效果 ===== */
+/* 高光增强：提高玻璃边缘折射与顶部高光 */
+.screen.boost .glass {
+  border-color: rgba(255, 255, 255, .95);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255, 255, 255, .6), 0 12px 30px rgba(46, 61, 114, .1);
+}
+.screen.boost .aurora .blob { opacity: .95; filter: saturate(125%); }
+
+/* 动态噪点：让玻璃表面的噪点轻微呼吸 */
+@keyframes noiseDrift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1%); }
+  50% { transform: translate(1%, -2%); }
+  75% { transform: translate(2%, 2%); }
+  100% { transform: translate(0, 0); }
+}
+.screen.noise-on::after {
+  opacity: .09;
+  animation: noiseDrift 1.2s steps(3) infinite;
 }

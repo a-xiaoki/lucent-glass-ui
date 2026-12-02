@@ -198,6 +198,12 @@ const SEGS = ['设计', '开发', '交付'];
 const PANELS = ['benefits', 'orders', 'points'];
 const CATS = ['all', '基础', '表单', '导航', '反馈', '资源'];
 
+const SEG_DESC = {
+  '设计': '当前分段内容会跟着胶囊指示块一起滑动。',
+  '开发': '属性、事件与插槽保持同一套约定，拿来即用。',
+  '交付': '从设计稿到小程序，同一套玻璃语言贯穿始终。'
+};
+
 Page({
   data: {
     page: 'home',
@@ -220,6 +226,8 @@ Page({
     },
     squish: '',
     musicPlaying: false,
+    segDesc: '当前分段内容会跟着胶囊指示块一起滑动。',
+    preview: { open: false, cls: '', title: '' },
     liq: { catTabs: '' },
     liqPct: { homeSeg: '0%', drawerSeg: '100%', profileSeg: '0%', tabbar: '0%', catTabs: '0%', drawerDirs: '100%' },
     liqIdx: { homeSeg: 0, drawerSeg: 0, profileSeg: 0, tabbar: 0, catTabs: 0, drawerDirs: 0 },
@@ -565,7 +573,7 @@ Page({
     var map = {};
     for (var i = 0; i < SEGS.length; i++) map[SEGS[i]] = SEGS[i] === label;
     var that = this;
-    this.setData({ seg: label, segMap: map }, function () {
+    this.setData({ seg: label, segMap: map, segDesc: SEG_DESC[label] || '' }, function () {
       that.liqAt('homeSeg', SEGS.indexOf(label));
     });
   },
@@ -605,6 +613,16 @@ Page({
 
   toggleMusic: function () {
     this.setData({ musicPlaying: !this.data.musicPlaying });
+  },
+
+  /* ---------- 素材预览 ---------- */
+  openPreview: function (e) {
+    var d = e.currentTarget.dataset || {};
+    this.setData({ preview: { open: true, cls: d.cls || '', title: d.title || '' } });
+  },
+
+  closePreview: function () {
+    this.setData({ 'preview.open': false });
   },
 
   onTap: function () {
