@@ -1,5 +1,5 @@
-<view class="lg-tabbar {{glass ? 'is-glass' : ''}} {{customClass}}">
-  <view class="lg-thumb" style="width: calc((100% - 12px) / {{items.length || 1}}); transform: translateX({{thumbPct}})">
+<view class="lg-tabbar {{glass ? 'is-glass' : ''}} {{liqOn ? 'is-liq' : ''}} {{customClass}}">
+  <view class="lg-thumb" style="{{thumbStyle}}">
     <view class="lg-thumb__i lgsq-{{sq}}"></view>
   </view>
   <view wx:for="{{items}}" wx:key="key" class="lg-tabbar-item {{active === item.key ? 'is-active' : ''}}"

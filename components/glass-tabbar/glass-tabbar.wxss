@@ -21,19 +21,22 @@
     0 16px 36px rgba(39, 55, 105, .12);
 }
 
-/* 滑动指示块：等宽子项，按百分比推进 */
+/* 滑动指示块：实测子项矩形定位（与 glass-tabs 同一实现） */
 .lg-thumb {
   position: absolute;
-  left: 6px;
-  top: 6px;
-  height: calc(100% - 12px);
+  left: 0;
+  top: 0;
   border-radius: 999px;
   pointer-events: none;
-  z-index: 2;
+  z-index: 0;
+  opacity: 0;
   transition:
     transform .52s cubic-bezier(.18, 1.22, .34, 1),
-    width .52s cubic-bezier(.18, 1.22, .34, 1);
+    width .52s cubic-bezier(.18, 1.22, .34, 1),
+    height .42s cubic-bezier(.18, 1.22, .34, 1),
+    opacity .2s ease;
 }
+.lg-tabbar.is-liq .lg-thumb { opacity: 1; }
 .lg-thumb__i {
   display: block;
   box-sizing: border-box;
@@ -78,6 +81,13 @@
     0 0 0 1px rgba(99, 116, 166, .08);
 }
 .lg-tabbar-label { position: relative; z-index: 3; }
+
+/* 指示块就绪后，选中背景交由它承担，子项恢复透明，形成滑动效果 */
+.lg-tabbar.is-liq .lg-tabbar-item.is-active {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
 
 /* 挤压回弹：切换索引时换 animation-name 以重启动画 */
 .lg-thumb__i.lgsq-1 { animation: lgSqA .52s cubic-bezier(.2, .9, .2, 1); }
