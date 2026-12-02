@@ -2519,3 +2519,12 @@ button::after { border: 0; }
   border-radius: 1px;
   background: #4f5ede;
 }
+
+/* ===== 主题切换修正：theme-dark 与 .screen 是同一个节点，必须用复合选择器 ===== */
+.screen {
+  filter: invert(0) hue-rotate(0deg);
+  transition: filter .35s ease;
+}
+.screen.theme-dark {
+  filter: invert(.92) hue-rotate(180deg);
+}
