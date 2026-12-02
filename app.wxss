@@ -1,3 +1,4 @@
+/* Lucent Glass UI（流光玻璃）· lg- 前缀 = Lucent Glass，组件类名与页面引用保持稳定 */
 /* H5 的 * { box-sizing: border-box } 等价实现（WXSS 不支持通配符） */
 page, view, text, button, image, input, textarea, scroll-view, swiper, swiper-item, navigator, label, form, picker, checkbox, radio, switch, slider, icon, progress, rich-text {
   box-sizing: border-box;
