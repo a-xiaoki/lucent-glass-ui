@@ -1,4 +1,5 @@
 Component({
+  options: { styleIsolation: 'apply-shared' },
   properties: {
     value: { type: String, value: '' },
     placeholder: { type: String, value: '搜索' },

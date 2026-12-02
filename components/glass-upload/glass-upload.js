@@ -1,4 +1,5 @@
 Component({
+  options: { styleIsolation: 'apply-shared' },
   properties: {
     files: { type: Array, value: [] },
     max: { type: Number, value: 9 },

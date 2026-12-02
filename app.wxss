@@ -1,5 +1,26 @@
 /* Lucent Glass UI（流光玻璃）· lg- 前缀 = Lucent Glass，组件类名与页面引用保持稳定 */
 /* H5 的 * { box-sizing: border-box } 等价实现（WXSS 不支持通配符） */
+
+/* ===== 全局设计令牌：组件通过 CSS 变量继承，保证整套 UI 同一套视觉 ===== */
+page {
+  --ink: #0a0e1a;
+  --muted: #7d88a6;
+  --muted-strong: #4d5872;
+  --line: rgba(92, 108, 150, .14);
+  --accent: #5b67f2;
+  --accent-2: #6d7cf5;
+  --accent-strong: #4450c9;
+  --accent-soft: rgba(91, 103, 242, .14);
+  --danger: #ef5350;
+  --success: #2bb98a;
+  --warn: #f5a623;
+  --glass-bg: rgba(255, 255, 255, .58);
+  --glass-border: rgba(255, 255, 255, .7);
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --ease-liquid: cubic-bezier(.18, 1.22, .34, 1);
+  --dur-liquid: .52s;
+}
 page, view, text, button, image, input, textarea, scroll-view, swiper, swiper-item, navigator, label, form, picker, checkbox, radio, switch, slider, icon, progress, rich-text {
   box-sizing: border-box;
 }

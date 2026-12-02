@@ -1,7 +1,7 @@
 .lg-file { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px;
   background: rgba(255,255,255,.58); border: 1px solid var(--line, rgba(92,108,150,.14)); color: var(--ink, #0a0e1a); }
 .lg-file-badge { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
-  border-radius: 12px; font-size: 10px; font-weight: 700; color: #4b57cc; background: rgba(91,103,242,.14); flex: none; }
+  border-radius: 12px; font-size: 10px; font-weight: 700; color: var(--accent-strong, #4b57cc); background: var(--accent-soft, rgba(91,103,242,.14)); flex: none; }
 .lg-file-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .lg-file-name { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lg-file-meta { font-size: 11px; color: var(--muted, #7d88a6); }

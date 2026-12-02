@@ -1,4 +1,5 @@
 Component({
+  options: { styleIsolation: 'apply-shared' },
   properties: {
     title: { type: String, value: '曲目' },
     artist: { type: String, value: '' },

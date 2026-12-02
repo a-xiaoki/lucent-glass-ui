@@ -1,4 +1,5 @@
 Component({
+  options: { styleIsolation: 'apply-shared' },
   properties: {
     src: { type: String, value: '' },
     height: { type: Number, value: 180 },

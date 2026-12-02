@@ -51,13 +51,13 @@
 }
 
 /* 测量成功前保留静态药丸，避免出现「无底色」中间态 */
-.lg-tabs-item.is-active { background: #fff; color: #3f4ad0; font-weight: 600; box-shadow: 0 2px 8px rgba(9, 14, 32, .12); }
-.lg-tabs.is-liq .lg-tabs-item.is-active { background: transparent; box-shadow: none; color: #3f4ad0; }
+.lg-tabs-item.is-active { background: #fff; color: var(--accent-strong, #3f4ad0); font-weight: 600; box-shadow: 0 2px 8px rgba(9, 14, 32, .12); }
+.lg-tabs.is-liq .lg-tabs-item.is-active { background: transparent; box-shadow: none; color: var(--accent-strong, #3f4ad0); }
 
 .lg-tabs--line { background: transparent; padding: 0; gap: 18px; border-radius: 0; }
 .lg-tabs--line .lg-tabs-item { padding: 0 0 8px; border-radius: 0; background: transparent; position: relative; }
 .lg-tabs--line .lg-tabs-item.is-active,
-.lg-tabs--line.is-liq .lg-tabs-item.is-active { background: transparent; box-shadow: none; color: #3f4ad0; }
+.lg-tabs--line.is-liq .lg-tabs-item.is-active { background: transparent; box-shadow: none; color: var(--accent-strong, #3f4ad0); }
 .lg-tabs--line .lg-tabs-item.is-active::after {
   content: "";
   position: absolute;

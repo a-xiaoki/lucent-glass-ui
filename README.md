@@ -90,8 +90,48 @@ lucent-glass-ui/
 | 挤压回弹 | `scale(1,1) → (1.14,.86) @38% → (.95,1.06) @72% → (1,1)` |
 | 主题切换 | 全屏 `filter: invert(.92) hue-rotate(180deg)` + 蒙层渐隐渐显，约 320ms |
 
-### 液态指示块
+### 全局设计令牌
 
+`app.wxss` 在 `page` 上统一声明令牌，组件内部通过 CSS 变量消费，改一处即可改变整套 UI：
+
+```css
+page {
+  --ink: #0a0e1a;            /* 主文字 */
+  --muted: #7d88a6;          /* 次要文字 */
+  --muted-strong: #4d5872;
+  --line: rgba(92, 108, 150, .14);
+  --accent: #5b67f2;         /* 主色 */
+  --accent-2: #6d7cf5;       /* 主色渐变起点 */
+  --accent-strong: #4450c9;  /* 主色文字 */
+  --accent-soft: rgba(91, 103, 242, .14);
+  --danger: #ef5350;
+  --success: #2bb98a;
+  --warn: #f5a623;
+  --glass-bg: rgba(255, 255, 255, .58);
+  --glass-border: rgba(255, 255, 255, .7);
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --ease-liquid: cubic-bezier(.18, 1.22, .34, 1);
+  --dur-liquid: .52s;
+}
+```
+
+组件默认是样式隔离的，因此 24 个组件都显式声明：
+
+```js
+Component({
+  options: { styleIsolation: 'apply-shared' },
+  // ...
+});
+```
+
+这样全局/页面样式可以作用到组件内部，组件的 `lg-*` 样式也不会污染页面，既能统一视觉、又不会互相踩踏。想整体换肤时，只覆盖这一组变量即可，例如：
+
+```css
+page { --accent: #2bb98a; --accent-2: #4fd1a5; --accent-strong: #1d8f6a; }
+```
+
+### 液态指示块
 分段、底栏、筛选等控件不使用「选中项自己变色」，而是由一块独立胶囊在选项之间滑动：
 
 - 等宽控件（`glass-tabbar`、示例应用底栏/分段）：纯 CSS 百分比定位，`translateX(i * 100%)`，无需测量
@@ -140,7 +180,7 @@ Page({
 
 ## 实现说明
 
-- **样式优先级**：示例应用的视觉由 H5 设计稿转换而来，集中在 `app.wxss`；组件库展示页的组件样式各自独立，不受全局样式污染。
+- **样式继承**：`app.wxss` 在 `page` 上声明一套设计令牌，24 个组件统一设置 `styleIsolation: 'apply-shared'`，全局与页面样式可以作用到组件内部，组件也直接消费这些令牌——整套 UI 只有一套视觉，不会出现「同一个小程序里多个组件长相不同」。
 - **布局陷阱**：`flex` 子项默认 `min-height: auto`，`scroll-view` 若需内部滚动，必须显式 `flex: 1; height: 0; min-height: 0`。
 - **安全区**：底部 Dock 使用 `bottom: max(10px, env(safe-area-inset-bottom))`，容器内边距不再叠加安全区，避免内容区被压缩。
 - **主题切换**：根容器需为普通流布局。`position: fixed` 的全屏容器在部分 WebView 中会被提升为独立合成层，导致 `filter` 过渡被跳过。

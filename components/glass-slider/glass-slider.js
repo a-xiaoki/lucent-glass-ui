@@ -1,4 +1,5 @@
 Component({
+  options: { styleIsolation: 'apply-shared' },
   properties: {
     value: { type: Number, value: 50 },
     min: { type: Number, value: 0 },

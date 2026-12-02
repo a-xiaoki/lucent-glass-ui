@@ -1,4 +1,5 @@
 Component({
+  options: { styleIsolation: 'apply-shared' },
   properties: {
     title: { type: String, value: '标题' },
     showTheme: { type: Boolean, value: true },

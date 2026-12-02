@@ -54,7 +54,7 @@
   color: var(--muted, #7d88a6);
   transition: color .4s cubic-bezier(.18, 1.22, .34, 1);
 }
-.lg-tabbar-item.is-active { color: #4b57cc; font-weight: 700; }
+.lg-tabbar-item.is-active { color: var(--accent-strong, #4b57cc); font-weight: 700; }
 .lg-tabbar-label { position: relative; }
 
 /* 挤压回弹：切换索引时换 animation-name 以重启动画 */
