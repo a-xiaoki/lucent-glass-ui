@@ -10,6 +10,7 @@ page {
   --accent: #5b67f2;
   --accent-2: #6d7cf5;
   --accent-strong: #4450c9;
+  --accent-vivid: #4f5ee9;
   --accent-soft: rgba(91, 103, 242, .14);
   --danger: #ef5350;
   --success: #2bb98a;
