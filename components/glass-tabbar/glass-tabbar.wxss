@@ -29,7 +29,7 @@
   height: calc(100% - 12px);
   border-radius: 999px;
   pointer-events: none;
-  z-index: 0;
+  z-index: 2;
   transition:
     transform .52s cubic-bezier(.18, 1.22, .34, 1),
     width .52s cubic-bezier(.18, 1.22, .34, 1);
@@ -40,9 +40,12 @@
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: rgba(255, 255, 255, .82);
-  border: 1px solid rgba(255, 255, 255, .92);
-  box-shadow: inset 0 1px 0 #fff, 0 6px 14px rgba(44, 60, 115, .07);
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 6px 16px rgba(44, 60, 115, .14),
+    0 0 0 1px rgba(99, 116, 166, .08);
 }
 
 .lg-tabbar-item {
@@ -53,13 +56,23 @@
   align-items: center;
   justify-content: center;
   height: 100%;
+  border: 1px solid transparent;
   border-radius: 999px;
   font-size: 12px;
   color: var(--muted, #7d88a6);
   transition: color .4s cubic-bezier(.18, 1.22, .34, 1);
 }
 .lg-tabbar-item.is-active { color: var(--accent-vivid, #4f5ee9); font-weight: 700; }
-.lg-tabbar-label { position: relative; }
+/* 选中兜底：仅当指示块尚未就绪（JS 未跑）时，由子项自己提供背景与边框 */
+.lg-tabbar:not(.is-ready) .lg-tabbar-item.is-active {
+  background: #fff;
+  border-color: rgba(255, 255, 255, .95);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 6px 16px rgba(44, 60, 115, .14),
+    0 0 0 1px rgba(99, 116, 166, .08);
+}
+.lg-tabbar-label { position: relative; z-index: 3; }
 
 /* 挤压回弹：切换索引时换 animation-name 以重启动画 */
 .lg-thumb__i.lgsq-1 { animation: lgSqA .52s cubic-bezier(.2, .9, .2, 1); }
