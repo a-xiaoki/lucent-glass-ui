@@ -1,0 +1,7 @@
+<view class="lg-tabs lg-tabs--{{mode}} {{customClass}} {{liqOn ? 'is-liq' : ''}}">
+  <view wx:if="{{mode === 'pill'}}" class="lg-thumb" style="{{thumbStyle}}">
+    <view class="lg-thumb__i lgsq-{{sq}}"></view>
+  </view>
+  <button wx:for="{{items}}" wx:key="*this" class="lg-tabs-item {{active === item ? 'is-active' : ''}}"
+          data-value="{{item}}" bindtap="onTap">{{item}}</button>
+</view>

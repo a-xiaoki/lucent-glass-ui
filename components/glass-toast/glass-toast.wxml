@@ -1,0 +1,1 @@
+<view class="lg-toast {{visible ? 'is-show' : ''}} {{customClass}}">{{text}}<slot></slot></view>

@@ -1,0 +1,7 @@
+<view class="lg-progress {{customClass}}">
+  <view wx:if="{{label || showValue}}" class="lg-progress-head">
+    <text class="lg-progress-label">{{label}}</text>
+    <text wx:if="{{showValue}}" class="lg-progress-num">{{pct}}%</text>
+  </view>
+  <view class="lg-progress-track"><view class="lg-progress-fill" style="width:{{pct}}%"></view></view>
+</view>

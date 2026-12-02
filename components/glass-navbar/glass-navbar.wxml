@@ -1,0 +1,11 @@
+<view class="lg-navbar {{customClass}}" style="padding-top:{{statusBarHeight}}px">
+  <view class="lg-navbar-left"><slot name="left"></slot></view>
+  <text class="lg-navbar-title">{{title}}</text>
+  <view class="lg-navbar-right">
+    <view wx:if="{{showTheme}}" class="lg-navbar-pill" bindtap="onTheme">
+      <view class="lg-navbar-dot"></view>
+      <text>{{dark ? '深色' : '浅色'}}</text>
+    </view>
+    <slot name="right"></slot>
+  </view>
+</view>

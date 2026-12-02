@@ -1,0 +1,23 @@
+{
+  "description": "HTML 转小程序工程",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": false,
+    "minified": false,
+    "newFeature": true,
+    "bigPackageSizeSupport": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "",
+  "appid": "wxea56d78cf64a4227",
+  "projectname": "Lucent Glass UI",
+  "condition": {
+    "miniprogram": {
+      "list": []
+    }
+  }
+}

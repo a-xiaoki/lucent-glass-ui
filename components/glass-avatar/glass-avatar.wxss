@@ -1,0 +1,8 @@
+.lg-avatar-wrap { position: relative; display: inline-block; flex: none; }
+.lg-avatar { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; }
+.lg-avatar-img { width: 100%; height: 100%; display: block; }
+.lg-avatar-dot { position: absolute; right: 0; bottom: 0; width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid #fff; background: #9aa4bd; }
+.lg-avatar-dot--online { background: #2bb98a; }
+.lg-avatar-dot--busy { background: #ef5350; }
+.lg-avatar-dot--away { background: #f5a623; }

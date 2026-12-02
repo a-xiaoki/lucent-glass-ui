@@ -1,0 +1,7 @@
+<view class="lg-slider {{disabled ? 'is-disabled' : ''}} {{customClass}}">
+  <view class="lg-slider-track" bindtouchstart="onStart" bindtouchmove="onMove" bindtouchend="onEnd">
+    <view class="lg-slider-fill" style="width:{{pct}}%"></view>
+    <view class="lg-slider-thumb" style="left:{{pct}}%"></view>
+  </view>
+  <text wx:if="{{showValue}}" class="lg-slider-val">{{current}}</text>
+</view>

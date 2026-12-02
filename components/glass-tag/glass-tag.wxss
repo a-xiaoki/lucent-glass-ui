@@ -1,0 +1,6 @@
+.lg-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; background: rgba(91,103,242,.12); color: #4b57cc; }
+.lg-tag--success { background: rgba(43,185,138,.14); color: #1f9a72; }
+.lg-tag--warning { background: rgba(245,166,35,.16); color: #b37a11; }
+.lg-tag--danger { background: rgba(239,83,80,.14); color: #cc3d3a; }
+.lg-tag.is-outline { background: transparent; border: 1px solid currentColor; }

@@ -1,0 +1,9 @@
+<view class="lg-file {{customClass}}">
+  <view class="lg-file-badge">{{type}}</view>
+  <view class="lg-file-main">
+    <text class="lg-file-name">{{name}}</text>
+    <text wx:if="{{size}}" class="lg-file-meta">{{size}}</text>
+    <view wx:if="{{progress > 0}}" class="lg-file-bar"><view class="lg-file-fill" style="width:{{progress}}%"></view></view>
+  </view>
+  <text class="lg-file-x" catchtap="onRemove">×</text>
+</view>

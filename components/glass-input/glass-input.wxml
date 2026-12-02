@@ -1,0 +1,10 @@
+<view class="lg-field {{customClass}}">
+  <text wx:if="{{label}}" class="lg-field-label">{{label}}</text>
+  <view class="lg-field-box">
+    <slot name="prefix"></slot>
+    <input class="lg-field-input" value="{{value}}" placeholder="{{placeholder}}" placeholder-class="lg-field-ph"
+           password="{{password}}" bindinput="onInput" bindconfirm="onConfirm"/>
+    <slot name="suffix"></slot>
+    <text wx:if="{{clearable && value}}" class="lg-field-clear" catchtap="onClear">×</text>
+  </view>
+</view>

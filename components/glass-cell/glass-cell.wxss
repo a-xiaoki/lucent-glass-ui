@@ -1,0 +1,6 @@
+.lg-cell { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border-radius: 14px; color: var(--ink, #0a0e1a); }
+.lg-cell.is-glass { background: var(--glass, rgba(255,255,255,.58)); border: 1px solid var(--line, rgba(92,108,150,.13)); }
+.lg-cell--hover { background: rgba(91,103,242,.06); }
+.lg-cell-main { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; }
+.lg-cell-value { font-size: 12px; color: var(--muted, #7d88a6); }
+.lg-cell-arrow { font-size: 18px; color: var(--muted, #7d88a6); line-height: 1; }

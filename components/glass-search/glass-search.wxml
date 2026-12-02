@@ -1,0 +1,9 @@
+<view class="lg-search {{customClass}}">
+  <view class="lg-search-box">
+    <view class="lg-search-icon"></view>
+    <input class="lg-search-input" value="{{value}}" placeholder="{{placeholder}}" placeholder-class="lg-search-ph"
+           confirm-type="search" bindinput="onInput" bindconfirm="onSearch"/>
+    <text wx:if="{{value}}" class="lg-search-clear" catchtap="onClear">×</text>
+  </view>
+  <text wx:if="{{showCancel}}" class="lg-search-cancel" catchtap="onCancel">{{cancelText}}</text>
+</view>

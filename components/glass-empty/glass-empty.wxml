@@ -1,0 +1,6 @@
+<view class="lg-empty {{customClass}}">
+  <image wx:if="{{image}}" class="lg-empty-img" src="{{image}}" mode="aspectFit"/>
+  <text class="lg-empty-title">{{title}}</text>
+  <text wx:if="{{desc}}" class="lg-empty-desc">{{desc}}</text>
+  <button wx:if="{{actionText}}" class="lg-empty-btn" bindtap="onAction">{{actionText}}</button>
+</view>

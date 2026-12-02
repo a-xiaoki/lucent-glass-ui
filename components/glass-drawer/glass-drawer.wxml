@@ -1,0 +1,8 @@
+<view class="lg-drawer-mask {{visible ? 'is-on' : ''}}" bindtap="onClose"></view>
+<view class="lg-drawer lg-drawer--{{direction}} {{visible ? 'is-open' : 'is-closed'}} {{customClass}}" catchtap="noop">
+  <view class="lg-drawer-head">
+    <text class="lg-drawer-title">{{title}}</text>
+    <view class="lg-drawer-x" catchtap="onClose">×</view>
+  </view>
+  <scroll-view scroll-y class="lg-drawer-body"><slot></slot></scroll-view>
+</view>

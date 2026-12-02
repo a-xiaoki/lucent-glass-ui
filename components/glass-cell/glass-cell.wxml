@@ -1,0 +1,5 @@
+<view class="lg-cell {{glass ? 'is-glass' : ''}} {{customClass}}" hover-class="lg-cell--hover" bindtap="onTap">
+  <view class="lg-cell-main"><slot></slot></view>
+  <text wx:if="{{value}}" class="lg-cell-value">{{value}}</text>
+  <text wx:if="{{arrow}}" class="lg-cell-arrow">›</text>
+</view>

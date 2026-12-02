@@ -1,0 +1,12 @@
+<view class="lg-upload {{customClass}}">
+  <view class="lg-upload-grid" style="grid-template-columns:repeat({{columns}},1fr)">
+    <view wx:for="{{files}}" wx:key="url" class="lg-upload-tile" data-index="{{index}}" bindtap="onPreview">
+      <image class="lg-upload-img" src="{{item.url}}" mode="aspectFill"/>
+      <view class="lg-upload-x" catchtap="onRemove" data-index="{{index}}">×</view>
+    </view>
+    <view wx:if="{{max > files.length}}" class="lg-upload-add" bindtap="onAdd">
+      <text class="lg-upload-plus">+</text>
+      <text class="lg-upload-hint">{{files.length}}/{{max}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,4 @@
+<view class="lg-card {{glass ? 'is-glass' : ''}} {{pressable ? 'is-pressable' : ''}} {{customClass}}"
+      style="border-radius:{{radius}}px" bindtap="onTap">
+  <slot></slot>
+</view>

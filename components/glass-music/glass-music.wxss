@@ -1,0 +1,12 @@
+.lg-music { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px;
+  background: rgba(255,255,255,.58); border: 1px solid var(--line, rgba(92,108,150,.14)); color: var(--ink, #0a0e1a); }
+.lg-music-cover { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+.lg-music-cover.is-empty { background: linear-gradient(145deg, #c9d3ff, #8d7bff); }
+.lg-music-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lg-music-title { font-size: 14px; font-weight: 600; }
+.lg-music-artist { font-size: 11px; color: var(--muted, #7d88a6); }
+.lg-music-bar { margin-top: 4px; height: 3px; border-radius: 999px; background: rgba(125,136,166,.22); overflow: hidden; }
+.lg-music-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #8d7bff, #5b67f2); }
+.lg-music-btn { display: flex; align-items: center; justify-content: center; line-height: 1; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(91,103,242,.3);
+  background: rgba(91,103,242,.1); color: #4450c9; font-size: 12px; font-weight: 600; }
+.lg-music-btn.is-playing { background: #5b67f2; color: #fff; }

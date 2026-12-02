@@ -1,0 +1,247 @@
+<view class="gar-page {{dark ? 'theme-dark' : ''}}">
+  <glass-navbar title="组件库" show-theme="{{true}}" dark="{{dark}}" bind:themetoggle="onThemeToggle">
+    <view slot="left" class="gar-back" catchtap="goBack">‹</view>
+  </glass-navbar>
+
+  <scroll-view scroll-y class="gar-scroll">
+    <view class="gar-intro">
+      <text class="gar-title">Lucent Glass UI</text>
+      <text class="gar-sub">流光玻璃 · 24 个独立自定义组件，全部通过 properties / events / slot 对外提供能力</text>
+    </view>
+
+    <!-- 基础 -->
+    <view class="gar-section">
+      <view class="gar-section-head">
+        <text class="gar-section-code">01</text>
+        <text class="gar-section-title">基础</text>
+        <text class="gar-section-en">BASIC</text>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-card</text>
+        <glass-card glass="{{true}}" pressable="{{true}}">
+          <text class="gar-card-title">玻璃卡片</text>
+          <text class="gar-card-desc">默认插槽承载任意内容，glass / pressable / radius 可配置。</text>
+        </glass-card>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-button</text>
+        <view class="gar-row">
+          <glass-button text="主操作" type="primary" bind:tap="toastPrimary"/>
+          <glass-button text="次要" type="tinted" bind:tap="toastPrimary"/>
+        </view>
+        <view class="gar-row">
+          <glass-button text="幽灵" type="ghost" size="small" bind:tap="toastPrimary"/>
+          <glass-button text="危险" type="danger" size="small" bind:tap="toastPrimary"/>
+          <glass-button text="成功" type="success" size="small" bind:tap="toastPrimary"/>
+          <glass-button text="禁用" size="small" disabled="{{true}}"/>
+        </view>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-tag</text>
+        <view class="gar-row">
+          <glass-tag type="default">折射</glass-tag>
+          <glass-tag type="primary">高光</glass-tag>
+          <glass-tag type="success">噪点</glass-tag>
+          <glass-tag type="warning">回弹</glass-tag>
+          <glass-tag type="danger">危险</glass-tag>
+          <glass-tag type="primary" outline="{{true}}">描边</glass-tag>
+        </view>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-avatar</text>
+        <view class="gar-row">
+          <glass-avatar text="林" status="online" color="#6d7cf5" size="{{44}}"/>
+          <glass-avatar text="陈" status="busy" color="#62c7b6" size="{{44}}"/>
+          <glass-avatar text="周" status="away" color="#b18ae8" size="{{44}}"/>
+          <glass-avatar text="苏" size="{{44}}"/>
+          <glass-avatar src="/static/icons/icon-008.png" size="{{44}}"/>
+        </view>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-cell</text>
+        <glass-card glass="{{true}}">
+          <glass-cell value="微信" bind:tap="onCellTap">
+            <text class="gar-cell-text">支付方式</text>
+          </glass-cell>
+          <glass-cell value="已开启" arrow="{{false}}" bind:tap="onCellTap">
+            <text class="gar-cell-text">消息通知</text>
+          </glass-cell>
+        </glass-card>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-icon</text>
+        <view class="gar-row">
+          <glass-icon name="icon-001" size="{{22}}"/>
+          <glass-icon name="icon-006" size="{{22}}"/>
+          <glass-icon name="icon-011" size="{{22}}"/>
+          <glass-icon name="icon-016" size="{{22}}"/>
+          <glass-icon name="icon-021" size="{{22}}"/>
+          <glass-icon name="icon-026" size="{{22}}"/>
+        </view>
+      </view>
+    </view>
+
+    <!-- 表单 -->
+    <view class="gar-section">
+      <view class="gar-section-head">
+        <text class="gar-section-code">02</text>
+        <text class="gar-section-title">表单</text>
+        <text class="gar-section-en">FORM</text>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-input</text>
+        <glass-input label="昵称" value="{{nickname}}" placeholder="请输入昵称"
+                     bind:input="onNickname" bind:clear="clearNickname"/>
+        <text class="gar-tip">当前值：{{nickname || '空'}}</text>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-search</text>
+        <glass-search value="{{keyword}}" placeholder="搜索组件" show-cancel="{{true}}"
+                      bind:input="onSearch" bind:clear="clearSearch" bind:cancel="clearSearch" bind:search="onSearch"/>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-switch</text>
+        <view class="gar-row gar-row-between">
+          <text class="gar-cell-text">消息通知</text>
+          <glass-switch checked="{{switchA}}" bind:change="onSwitchA"/>
+        </view>
+        <view class="gar-row gar-row-between">
+          <text class="gar-cell-text">高光增强</text>
+          <glass-switch checked="{{switchB}}" bind:change="onSwitchB"/>
+        </view>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-slider</text>
+        <glass-slider value="{{sliderVal}}" show-value="{{true}}" bind:change="onSliderChange"/>
+      </view>
+    </view>
+
+    <!-- 导航 -->
+    <view class="gar-section">
+      <view class="gar-section-head">
+        <text class="gar-section-code">03</text>
+        <text class="gar-section-title">导航</text>
+        <text class="gar-section-en">NAVIGATION</text>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-tabs</text>
+        <glass-tabs items="{{tabItems}}" active="{{tabActive}}" mode="pill" bind:change="onTabChange"/>
+        <view class="gar-gap"></view>
+        <glass-tabs items="{{tabItems}}" active="{{tabActive}}" mode="line" bind:change="onTabChange"/>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-tabbar</text>
+        <glass-tabbar items="{{tabbarItems}}" active="{{tabbarActive}}" bind:change="onTabbarChange"/>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-drawer</text>
+        <glass-button text="打开抽屉" type="ghost" size="small" bind:tap="openDrawer"/>
+      </view>
+    </view>
+
+    <!-- 反馈 -->
+    <view class="gar-section">
+      <view class="gar-section-head">
+        <text class="gar-section-code">04</text>
+        <text class="gar-section-title">反馈</text>
+        <text class="gar-section-en">FEEDBACK</text>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-dialog / glass-sheet / glass-toast</text>
+        <view class="gar-row">
+          <glass-button text="对话框" type="tinted" size="small" bind:tap="openDialog"/>
+          <glass-button text="底部面板" type="tinted" size="small" bind:tap="openSheet"/>
+          <glass-button text="轻提示" type="tinted" size="small" bind:tap="showToast"/>
+        </view>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-progress</text>
+        <glass-progress value="{{progress}}" label="玻璃完成度" show-value="{{true}}"/>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-empty</text>
+        <glass-empty title="暂无作品" desc="上传第一张玻璃卡片，开始你的灵感库。"
+                    action-text="去上传" image="/static/icons/icon-028.png" bind:action="onEmptyAction"/>
+      </view>
+    </view>
+
+    <!-- 资源 -->
+    <view class="gar-section">
+      <view class="gar-section-head">
+        <text class="gar-section-code">05</text>
+        <text class="gar-section-title">资源</text>
+        <text class="gar-section-en">MEDIA</text>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-upload</text>
+        <glass-upload files="{{uploadFiles}}" max="{{9}}" columns="{{3}}"
+                      bind:add="addUpload" bind:remove="removeUpload" bind:preview="previewUpload"/>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-music</text>
+        <glass-music title="光的折射" artist="Lucent Studio" playing="{{musicPlaying}}"
+                     progress="{{42}}" bind:toggle="toggleMusic"/>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-palette</text>
+        <glass-palette colors="{{paletteColors}}" active="{{paletteActive}}" bind:change="onPaletteChange"/>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-image</text>
+        <glass-image src="/static/icons/icon-026.png" height="{{160}}" radius="{{18}}"
+                     caption="玻璃质感 · 图像容器" bind:tap="onImageTap"/>
+      </view>
+
+      <view class="gar-block">
+        <text class="gar-label">glass-file</text>
+        <glass-file name="liquid-glass-spec.pdf" size="2.4 MB · 已完成" type="PDF" progress="{{100}}"
+                    bind:remove="onFileRemove"/>
+      </view>
+    </view>
+
+    <view class="gar-footer">
+      <text class="gar-footer-text">全部组件位于 /components/glass-*，样式自包含，可单独复制使用。</text>
+    </view>
+  </scroll-view>
+
+  <glass-dialog visible="{{dialogVisible}}" title="退出登录？"
+                desc="演示环境不会真的退出，只会关闭弹层并给出提示。"
+                confirm-text="退出" cancel-text="再想想" danger="{{true}}"
+                bind:confirm="confirmDialog" bind:cancel="closeDialog" bind:close="closeDialog"/>
+
+  <glass-sheet visible="{{sheetVisible}}" title="操作" kicker="COMPONENT · SHEET" bind:close="closeSheet">
+    <glass-cell value="微信" bind:tap="closeSheet"><text class="gar-cell-text">分享到微信</text></glass-cell>
+    <glass-cell value="收藏" bind:tap="closeSheet"><text class="gar-cell-text">加入收藏</text></glass-cell>
+    <glass-cell arrow="{{false}}" bind:tap="closeSheet"><text class="gar-cell-text gar-danger">删除</text></glass-cell>
+  </glass-sheet>
+
+  <glass-drawer visible="{{drawerVisible}}" title="资源抽屉" direction="right" bind:close="closeDrawer">
+    <glass-cell value="12 个" bind:tap="closeDrawer"><text class="gar-cell-text">图片</text></glass-cell>
+    <glass-cell value="4 个" bind:tap="closeDrawer"><text class="gar-cell-text">音频</text></glass-cell>
+    <glass-cell value="9 个" bind:tap="closeDrawer"><text class="gar-cell-text">文件</text></glass-cell>
+  </glass-drawer>
+
+  <glass-toast visible="{{toastVisible}}" text="{{toastText}}"/>
+
+  <view class="theme-veil {{themeFade ? 'is-on' : ''}}"></view>
+</view>

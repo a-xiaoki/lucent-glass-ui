@@ -1,0 +1,3 @@
+<button class="lg-btn lg-btn--{{type}} {{size === 'small' ? 'lg-btn--sm' : ''}} {{customClass}}"
+        hover-class="lg-btn--active" hover-stay-time="80"
+        disabled="{{disabled}}" bindtap="onTap">{{text}}<slot></slot></button>

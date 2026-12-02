@@ -1,0 +1,8 @@
+.lg-field { display: flex; flex-direction: column; gap: 6px; color: var(--ink, #0a0e1a); }
+.lg-field-label { font-size: 12px; color: var(--muted, #7d88a6); }
+.lg-field-box { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: 14px;
+  background: rgba(255,255,255,.62); border: 1px solid var(--line, rgba(92,108,150,.16)); }
+.lg-field-input { flex: 1; min-width: 0; font-size: 14px; color: var(--ink, #0a0e1a); }
+.lg-field-ph { color: #a6aec4; }
+.lg-field-clear { display: flex; align-items: center; justify-content: center; line-height: 1; width: 20px; height: 20px; border-radius: 50%;
+  font-size: 14px; color: #fff; background: rgba(125,136,166,.55); }

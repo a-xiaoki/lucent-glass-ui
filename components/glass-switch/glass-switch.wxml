@@ -1,0 +1,4 @@
+<button class="lg-switch {{checked ? 'is-on' : ''}} {{squishing ? 'is-squishing' : ''}} {{customClass}}"
+        disabled="{{disabled}}" bindtap="onTap">
+  <view class="lg-switch-thumb"></view>
+</button>

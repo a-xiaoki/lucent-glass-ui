@@ -1,0 +1,10 @@
+<view class="lg-music {{customClass}}">
+  <image wx:if="{{cover}}" class="lg-music-cover" src="{{cover}}" mode="aspectFill"/>
+  <view wx:else class="lg-music-cover is-empty"></view>
+  <view class="lg-music-main">
+    <text class="lg-music-title">{{title}}</text>
+    <text class="lg-music-artist">{{artist}}</text>
+    <view class="lg-music-bar"><view class="lg-music-fill" style="width:{{progress}}%"></view></view>
+  </view>
+  <button class="lg-music-btn {{playing ? 'is-playing' : ''}}" bindtap="onToggle">{{playing ? '暂停' : '播放'}}</button>
+</view>

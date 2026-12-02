@@ -1,0 +1,31 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "组件库",
+  "backgroundColor": "#eef2fb",
+  "usingComponents": {
+    "glass-card": "../../components/glass-card/glass-card",
+    "glass-button": "../../components/glass-button/glass-button",
+    "glass-tag": "../../components/glass-tag/glass-tag",
+    "glass-avatar": "../../components/glass-avatar/glass-avatar",
+    "glass-cell": "../../components/glass-cell/glass-cell",
+    "glass-icon": "../../components/glass-icon/glass-icon",
+    "glass-input": "../../components/glass-input/glass-input",
+    "glass-search": "../../components/glass-search/glass-search",
+    "glass-switch": "../../components/glass-switch/glass-switch",
+    "glass-slider": "../../components/glass-slider/glass-slider",
+    "glass-navbar": "../../components/glass-navbar/glass-navbar",
+    "glass-tabbar": "../../components/glass-tabbar/glass-tabbar",
+    "glass-tabs": "../../components/glass-tabs/glass-tabs",
+    "glass-drawer": "../../components/glass-drawer/glass-drawer",
+    "glass-dialog": "../../components/glass-dialog/glass-dialog",
+    "glass-sheet": "../../components/glass-sheet/glass-sheet",
+    "glass-toast": "../../components/glass-toast/glass-toast",
+    "glass-progress": "../../components/glass-progress/glass-progress",
+    "glass-empty": "../../components/glass-empty/glass-empty",
+    "glass-upload": "../../components/glass-upload/glass-upload",
+    "glass-music": "../../components/glass-music/glass-music",
+    "glass-palette": "../../components/glass-palette/glass-palette",
+    "glass-image": "../../components/glass-image/glass-image",
+    "glass-file": "../../components/glass-file/glass-file"
+  }
+}

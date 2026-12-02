@@ -1,0 +1,95 @@
+.lg-drawer-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 900;
+  background: rgba(16, 22, 42, .24);
+  backdrop-filter: blur(5px) saturate(110%);
+  -webkit-backdrop-filter: blur(5px) saturate(110%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .32s ease;
+}
+.lg-drawer-mask.is-on { opacity: 1; pointer-events: auto; }
+
+.lg-drawer {
+  position: fixed;
+  z-index: 901;
+  top: 64px;
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  width: min(318px, calc(100% - 44px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 31px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .76);
+  background: linear-gradient(152deg, rgba(255, 255, 255, .93) 0%, rgba(250, 251, 255, .82) 48%, rgba(240, 244, 255, .76) 100%);
+  box-shadow:
+    0 44px 80px rgba(23, 32, 62, .28),
+    0 12px 30px rgba(24, 35, 70, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .96),
+    inset 0 -1px 0 rgba(255, 255, 255, .52);
+  backdrop-filter: blur(34px) saturate(190%);
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+  transition:
+    opacity .28s ease,
+    transform .34s cubic-bezier(.22, 1, .36, 1);
+}
+.lg-drawer--right { right: 16px; left: auto; }
+.lg-drawer--left { left: 16px; right: auto; }
+
+.lg-drawer.is-closed { opacity: 0; pointer-events: none; }
+.lg-drawer.is-closed.lg-drawer--right { transform: translateX(34px) scale(.98); }
+.lg-drawer.is-closed.lg-drawer--left { transform: translateX(-34px) scale(.98); }
+
+.lg-drawer::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: -22%;
+  top: -44%;
+  width: 144%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .58) 0%, rgba(255, 255, 255, .1) 23%, rgba(255, 255, 255, 0) 48%);
+  transform: rotate(-3deg);
+}
+
+.lg-drawer-head {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  padding: 22px 18px 12px 21px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lg-drawer-title {
+  font-size: 21px;
+  font-weight: 690;
+  letter-spacing: -.045em;
+  color: #10172d;
+  margin-top: 4px;
+}
+.lg-drawer-x {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(125, 136, 166, .14);
+  font-size: 16px;
+  color: #55607a;
+}
+.lg-drawer-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  padding: 3px 15px 12px;
+}

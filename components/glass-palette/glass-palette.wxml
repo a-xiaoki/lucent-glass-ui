@@ -1,0 +1,7 @@
+<view class="lg-palette {{customClass}}">
+  <view class="lg-palette-row">
+    <view wx:for="{{colors}}" wx:key="key" class="lg-palette-dot {{active === item.key ? 'is-active' : ''}}"
+          style="background:{{item.value}}" data-key="{{item.key}}" bindtap="onTap"></view>
+  </view>
+  <text class="lg-palette-name">{{activeName}}</text>
+</view>

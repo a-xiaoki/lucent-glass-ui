@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/components/components"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "流光玻璃",
+    "backgroundColor": "#eef2fb",
+    "backgroundColorTop": "#eef2fb",
+    "backgroundColorBottom": "#eef2fb"
+  },
+  "usingComponents": {}
+}

@@ -1,0 +1,4 @@
+<view class="lg-image {{customClass}}" style="height:{{height}}px;border-radius:{{radius}}px" bindtap="onTap">
+  <image class="lg-image-img" src="{{src}}" mode="aspectFill"/>
+  <view wx:if="{{caption}}" class="lg-image-cap">{{caption}}</view>
+</view>

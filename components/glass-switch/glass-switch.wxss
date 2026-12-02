@@ -1,0 +1,9 @@
+.lg-switch { position: relative; width: 46px; height: 28px; padding: 0; border-radius: 999px; border: none;
+  background: rgba(125,136,166,.32); transition: background .22s ease; }
+.lg-switch.is-on { background: linear-gradient(145deg, #6d7cf5, #5b67f2); }
+.lg-switch-thumb { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 6px rgba(9,14,32,.24); transition: left .24s cubic-bezier(.3,1.4,.5,1), width .18s ease; }
+.lg-switch.is-on .lg-switch-thumb { left: 21px; }
+.lg-switch.is-squishing .lg-switch-thumb { width: 27px; }
+.lg-switch.is-on.is-squishing .lg-switch-thumb { left: 16px; }
+.lg-switch[disabled] { opacity: .45; }

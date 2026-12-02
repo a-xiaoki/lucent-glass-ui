@@ -1,0 +1,1 @@
+<text class="lg-tag lg-tag--{{type}} {{outline ? 'is-outline' : ''}} {{customClass}}"><slot></slot></text>

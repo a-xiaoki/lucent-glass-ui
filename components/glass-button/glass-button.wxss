@@ -1,0 +1,12 @@
+.lg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid transparent;
+  font-size: 14px; font-weight: 600; line-height: 1; color: #fff;
+  background: linear-gradient(145deg, #6d7cf5, #5b67f2); box-shadow: 0 8px 20px rgba(91,103,242,.28);
+  transition: transform .16s ease, filter .16s ease; }
+.lg-btn--active { transform: scale(.96); filter: brightness(.96); }
+.lg-btn--sm { height: 32px; padding: 0 14px; font-size: 12px; }
+.lg-btn--tinted { background: rgba(91,103,242,.14); color: #4450c9; box-shadow: none; border-color: rgba(91,103,242,.22); }
+.lg-btn--ghost { background: rgba(255,255,255,.5); color: var(--ink, #0a0e1a); box-shadow: none; border-color: var(--line, rgba(92,108,150,.18)); }
+.lg-btn--danger { background: linear-gradient(145deg, #ff7a7a, #ef5350); box-shadow: 0 8px 20px rgba(239,83,80,.24); }
+.lg-btn--success { background: linear-gradient(145deg, #4fd1a5, #2bb98a); box-shadow: 0 8px 20px rgba(43,185,138,.24); }
+.lg-btn[disabled] { opacity: .45; }

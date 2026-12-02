@@ -1,0 +1,10 @@
+<view class="lg-mask" wx:if="{{visible}}" catchtap="onCancel">
+  <view class="lg-dialog" catchtap="noop">
+    <text class="lg-dialog-title">{{title}}</text>
+    <text class="lg-dialog-desc">{{desc}}<slot></slot></text>
+    <view class="lg-dialog-actions">
+      <button class="lg-dialog-btn" catchtap="onCancel">{{cancelText}}</button>
+      <button class="lg-dialog-btn {{danger ? 'is-danger' : 'is-primary'}}" catchtap="onConfirm">{{confirmText}}</button>
+    </view>
+  </view>
+</view>

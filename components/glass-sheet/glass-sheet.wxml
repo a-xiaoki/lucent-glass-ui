@@ -1,0 +1,12 @@
+<view class="lg-mask" wx:if="{{visible}}" catchtap="onClose">
+  <view class="lg-sheet" catchtap="noop">
+    <view class="lg-sheet-head">
+      <view class="lg-sheet-copy">
+        <text wx:if="{{kicker}}" class="lg-sheet-kicker">{{kicker}}</text>
+        <text class="lg-sheet-title">{{title}}</text>
+      </view>
+      <text class="lg-sheet-x" catchtap="onClose">×</text>
+    </view>
+    <scroll-view scroll-y class="lg-sheet-body"><slot></slot></scroll-view>
+  </view>
+</view>

@@ -1,0 +1,85 @@
+.lg-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(125, 136, 166, .14);
+  color: var(--ink, #0a0e1a);
+}
+.lg-tabs-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  color: var(--muted, #7d88a6);
+  transition: color .4s cubic-bezier(.18, 1.22, .34, 1);
+}
+
+/* 滑动指示块（pill 模式）：宽度不等，按实测矩形定位 */
+.lg-thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform .52s cubic-bezier(.18, 1.22, .34, 1),
+    width .52s cubic-bezier(.18, 1.22, .34, 1),
+    height .42s cubic-bezier(.18, 1.22, .34, 1),
+    opacity .2s ease;
+}
+.lg-tabs.is-liq .lg-thumb { opacity: 1; }
+.lg-thumb__i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 8px rgba(9, 14, 32, .12);
+}
+
+/* 测量成功前保留静态药丸，避免出现「无底色」中间态 */
+.lg-tabs-item.is-active { background: #fff; color: #3f4ad0; font-weight: 600; box-shadow: 0 2px 8px rgba(9, 14, 32, .12); }
+.lg-tabs.is-liq .lg-tabs-item.is-active { background: transparent; box-shadow: none; color: #3f4ad0; }
+
+.lg-tabs--line { background: transparent; padding: 0; gap: 18px; border-radius: 0; }
+.lg-tabs--line .lg-tabs-item { padding: 0 0 8px; border-radius: 0; background: transparent; position: relative; }
+.lg-tabs--line .lg-tabs-item.is-active,
+.lg-tabs--line.is-liq .lg-tabs-item.is-active { background: transparent; box-shadow: none; color: #3f4ad0; }
+.lg-tabs--line .lg-tabs-item.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #5b67f2;
+}
+
+/* 挤压回弹 */
+.lg-thumb__i.lgsq-1 { animation: lgSqA .52s cubic-bezier(.2, .9, .2, 1); }
+.lg-thumb__i.lgsq-2 { animation: lgSqB .52s cubic-bezier(.2, .9, .2, 1); }
+.lg-thumb__i.lgsq-3 { animation: lgSqC .52s cubic-bezier(.2, .9, .2, 1); }
+.lg-thumb__i.lgsq-4 { animation: lgSqD .52s cubic-bezier(.2, .9, .2, 1); }
+.lg-thumb__i.lgsq-5 { animation: lgSqE .52s cubic-bezier(.2, .9, .2, 1); }
+.lg-thumb__i.lgsq-6 { animation: lgSqF .52s cubic-bezier(.2, .9, .2, 1); }
+
+@keyframes lgSqA { 0% { transform: scale(1, 1); } 38% { transform: scale(1.14, .86); } 72% { transform: scale(.95, 1.06); } 100% { transform: scale(1, 1); } }
+@keyframes lgSqB { 0% { transform: scale(1, 1); } 38% { transform: scale(1.14, .86); } 72% { transform: scale(.95, 1.06); } 100% { transform: scale(1, 1); } }
+@keyframes lgSqC { 0% { transform: scale(1, 1); } 38% { transform: scale(1.14, .86); } 72% { transform: scale(.95, 1.06); } 100% { transform: scale(1, 1); } }
+@keyframes lgSqD { 0% { transform: scale(1, 1); } 38% { transform: scale(1.14, .86); } 72% { transform: scale(.95, 1.06); } 100% { transform: scale(1, 1); } }
+@keyframes lgSqE { 0% { transform: scale(1, 1); } 38% { transform: scale(1.14, .86); } 72% { transform: scale(.95, 1.06); } 100% { transform: scale(1, 1); } }
+@keyframes lgSqF { 0% { transform: scale(1, 1); } 38% { transform: scale(1.14, .86); } 72% { transform: scale(.95, 1.06); } 100% { transform: scale(1, 1); } }

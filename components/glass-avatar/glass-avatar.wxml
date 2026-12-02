@@ -1,0 +1,5 @@
+<view class="lg-avatar-wrap" style="width:{{size}}px;height:{{size}}px" bindtap="onTap">
+  <image wx:if="{{src}}" class="lg-avatar-img" src="{{src}}" mode="aspectFill" style="border-radius:{{size/2}}px"/>
+  <view wx:else class="lg-avatar" style="width:{{size}}px;height:{{size}}px;border-radius:{{size/2}}px;background:{{color}};font-size:{{size*0.38}}px">{{text}}</view>
+  <view wx:if="{{status !== 'none'}}" class="lg-avatar-dot lg-avatar-dot--{{status}}"></view>
+</view>
