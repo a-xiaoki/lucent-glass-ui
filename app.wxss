@@ -2584,3 +2584,14 @@ button::after { border: 0; }
   opacity: .09;
   animation: noiseDrift 1.2s steps(3) infinite;
 }
+
+/* ===== 底部安全区间距：整体抬高 16rpx ===== */
+.tabbar {
+  bottom: calc(max(10px, env(safe-area-inset-bottom)) + 16rpx);
+}
+.appcontent {
+  height: calc(100% - 42px - 54px - 76px - 16rpx);
+}
+.drawer {
+  bottom: calc(78px + env(safe-area-inset-bottom) + 16rpx);
+}
