@@ -2585,7 +2585,7 @@ button::after { border: 0; }
   animation: noiseDrift 1.2s steps(3) infinite;
 }
 
-/* ===== 内容区底部留白：各页面末尾内容离底部 Dock 增加 16rpx ===== */
+/* ===== 内容区底部留白：各页面末尾内容离底部 Dock 增加 20rpx ===== */
 .appcontent {
-  padding-bottom: calc(20px + 16rpx);
+  padding-bottom: calc(20px + 20rpx);
 }
